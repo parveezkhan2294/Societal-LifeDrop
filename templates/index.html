@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeDrop · Blood coordination</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="preload" href="/static/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  {% macro icon(id) %}<svg class="icon" aria-hidden="true"><use href="/static/icons.svg#{{ id }}"/></svg>{% endmacro %}
+  <a class="skip" href="#main">Skip navigation</a>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="#home"><img src="/static/logo.svg" alt="" width="36" height="44">LifeDrop</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" data-page="home">Home</a>
+        <a href="#donors" data-page="donors">Find donors</a>
+        <a href="#stock" data-page="stock">Blood availability</a>
+        <a href="#track" data-page="track">Track request</a>
+        <a class="mobile" href="#request" data-page="request">Request blood</a>
+        <a class="mobile" href="#admin" data-page="admin">{{ icon('shield-check') }} Admin</a>
+      </nav>
+      <div class="tools">
+        <a href="#admin" data-page="admin" class="admin">{{ icon('shield-check') }}<span id="authBtn">Admin</span></a>
+        <a href="#register" class="action join">{{ icon('heart') }} Become a donor</a>
+        <button class="mobile" id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">{{ icon('menu') }}{{ icon('x') }}</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="shell intro">
+      <div><a href="#home">{{ icon('arrow-left') }} Home</a><h1 id="heading"></h1></div>
+      <img id="emblem" alt="">
+    </div>
+    <div id="view" class="shell"></div>
+  </main>
+  <footer class="shell">
+    <span>{{ icon('graduation-cap') }} Academic demo</span>
+    <p>Use fictional data only. Confirm blood availability with a licensed blood bank. For emergencies, contact local emergency services.</p>
+  </footer>
+  <template id="landing">
+    <section class="hero">
+      <div class="copy">
+        <div class="eyebrow">{{ icon('activity') }} Blood donation network</div>
+        <h1>Every drop<br><span>saves lives.</span></h1>
+        <p>Find blood donors, check local availability, and coordinate emergency requests in one place.</p>
+        <div class="actions">
+          <a class="action" href="#donors">{{ icon('search') }} Find a donor</a>
+          <a class="action subtle" href="#request">{{ icon('droplets') }} Request blood</a>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="pool"></div>
+        <div class="orbit"></div><div class="orbit second"></div>
+        <div class="layer main-drop"><img fetchpriority="high" src="/static/art/drop.webp" alt=""></div>
+        {% for n in ['cell1','cell0','cell2','far1','far0','far2'] %}
+        <div class="layer cell c{{ loop.index }}"><img src="/static/art/{{ n }}.webp" alt=""></div>
+        {% endfor %}
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <button id="motion" aria-label="Pause animation" title="Pause animation">{{ icon('pause') }}{{ icon('play') }}</button>
+    </section>
+    <section id="stats" class="stats" aria-label="Network summary"></section>
+    <section class="quick">
+      <div class="section-head"><h2>Quick access</h2><span class="demo">Demo environment</span></div>
+      <div class="services">
+        {% for id,title,desc in [
+          ('donors','Find donors','Search by blood group and city.'),
+          ('stock','Blood availability','Check reported blood stock.'),
+          ('track','Track request','Follow a request by its ID.'),
+          ('register','Become a donor','Join the volunteer registry.'),
+          ('request','Request blood','Create a request for blood.'),
+          ('admin','Campus exchange','Manage shared blood reserves.')
+        ] %}
+        <a class="service" href="#{{ id }}">
+          <h3>{{ title }}</h3><p>{{ desc }}</p>{{ icon('arrow-right') }}
+          <img src="/static/art/{{ id }}.webp" alt="">
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+  </template>
+</body>
+</html>
