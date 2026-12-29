@@ -1,0 +1,33 @@
+test_T01_register (test_app.LifeDropTests.test_T01_register) ... ok
+test_T02_matching (test_app.LifeDropTests.test_T02_matching) ... ok
+test_T03_no_matches (test_app.LifeDropTests.test_T03_no_matches) ... ok
+test_T04_available (test_app.LifeDropTests.test_T04_available) ... ok
+test_T05_zero (test_app.LifeDropTests.test_T05_zero) ... ok
+test_T06_unknown (test_app.LifeDropTests.test_T06_unknown) ... ok
+test_T07_submit (test_app.LifeDropTests.test_T07_submit) ... ok
+test_T08_track (test_app.LifeDropTests.test_T08_track) ... ok
+test_T09_required (test_app.LifeDropTests.test_T09_required) ... ok
+test_T10_invalid (test_app.LifeDropTests.test_T10_invalid) ... ok
+test_T11_duplicate (test_app.LifeDropTests.test_T11_duplicate) ... ok
+test_T12_units (test_app.LifeDropTests.test_T12_units) ... ok
+test_T13_unknown_id (test_app.LifeDropTests.test_T13_unknown_id) ... ok
+test_T14_login (test_app.LifeDropTests.test_T14_login) ... ok
+test_T15_role (test_app.LifeDropTests.test_T15_role) ... ok
+test_T16_sql (test_app.LifeDropTests.test_T16_sql) ... ok
+test_T17_shortage (test_app.LifeDropTests.test_T17_shortage) ... ok
+test_T18_exact_min (test_app.LifeDropTests.test_T18_exact_min) ... ok
+test_T19_expiry (test_app.LifeDropTests.test_T19_expiry) ... ok
+test_T20_stale (test_app.LifeDropTests.test_T20_stale) ... ok
+test_T21_consent (test_app.LifeDropTests.test_T21_consent) ... ok
+test_T22_source (test_app.LifeDropTests.test_T22_source) ... ok
+test_T23_status_history (test_app.LifeDropTests.test_T23_status_history) ... ok
+test_T24_unauthorized_stock (test_app.LifeDropTests.test_T24_unauthorized_stock) ... ok
+test_T25_reserve_proposal (test_app.LifeDropTests.test_T25_reserve_proposal) ... ok
+test_T26_csrf (test_app.LifeDropTests.test_T26_csrf) ... ok
+test_T27_transition (test_app.LifeDropTests.test_T27_transition) ... ok
+test_T28_transfer_role (test_app.LifeDropTests.test_T28_transfer_role) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 15.769s
+
+OK
